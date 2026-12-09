@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CoMap-Fusion private generated data
+data/
+outputs/
+*.pkl
+*.zip
+.env
