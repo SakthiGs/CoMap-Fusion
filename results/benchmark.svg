@@ -1,1 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420"><rect width="900" height="420" fill="#ffffff"/><g font-family="Arial,sans-serif"><text x="30" y="38" font-size="24" font-weight="bold" fill="#0f172a">IPIN 2026 development benchmark</text><text x="30" y="65" font-size="15" fill="#475569">Combined P75 error (m) · same 148 reference observations · lower is better</text><text x="30" y="107" fill="#0f172a" font-size="16">CoMap-Fusion v1.0</text><rect x="285" y="87" width="412.551625" height="28" rx="3" fill="#16a34a"/><text x="707.5516250000001" y="107" font-size="16" fill="#0f172a">6.60</text><text x="30" y="154" fill="#0f172a" font-size="16">Inverse-variance fusion</text><rect x="285" y="134" width="413.425" height="28" rx="3" fill="#64748b"/><text x="708.425" y="154" font-size="16" fill="#0f172a">6.61</text><text x="30" y="201" fill="#0f172a" font-size="16">WKNN</text><rect x="285" y="181" width="456.775" height="28" rx="3" fill="#64748b"/><text x="751.775" y="201" font-size="16" fill="#0f172a">7.31</text><text x="30" y="248" fill="#0f172a" font-size="16">WKNN + HMM</text><rect x="285" y="228" width="465.66249999999997" height="28" rx="3" fill="#64748b"/><text x="760.6624999999999" y="248" font-size="16" fill="#0f172a">7.45</text><text x="30" y="295" fill="#0f172a" font-size="16">Adaptive EKF</text><rect x="285" y="275" width="484.175" height="28" rx="3" fill="#64748b"/><text x="779.175" y="295" font-size="16" fill="#0f172a">7.75</text><text x="30" y="342" fill="#0f172a" font-size="16">Adaptive UKF</text><rect x="285" y="322" width="488.4375" height="28" rx="3" fill="#64748b"/><text x="783.4375" y="342" font-size="16" fill="#0f172a">7.82</text><text x="30" y="390" font-size="14" fill="#475569">Green: lowest P75 (CoMap-Fusion). Gray: reimplemented classical baselines.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+<title id="title">CoMap-Fusion versus established classical localization methods</title>
+<desc id="desc">P75 combined error in metres, all methods evaluated on the same 148 development waypoints. CoMap-Fusion 6.601, inverse-variance fusion 6.615. Lower is better.</desc>
+<rect width="1000" height="680" rx="12" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="30" y="38" font-size="25" font-weight="700" fill="#0f172a">CoMap-Fusion vs. classical baselines</text>
+<text x="30" y="64" font-size="15" fill="#475569">IPIN 2026 development · 4 recordings · 148 reference waypoints · Combined P75 error (m)</text>
+<line x1="340" x2="340" y1="91" y2="603" stroke="#e2e8f0"/><text x="340" y="84" text-anchor="middle" font-size="12" fill="#64748b">0</text>
+<line x1="430" x2="430" y1="91" y2="603" stroke="#e2e8f0"/><text x="430" y="84" text-anchor="middle" font-size="12" fill="#64748b">2</text>
+<line x1="520" x2="520" y1="91" y2="603" stroke="#e2e8f0"/><text x="520" y="84" text-anchor="middle" font-size="12" fill="#64748b">4</text>
+<line x1="610" x2="610" y1="91" y2="603" stroke="#e2e8f0"/><text x="610" y="84" text-anchor="middle" font-size="12" fill="#64748b">6</text>
+<line x1="700" x2="700" y1="91" y2="603" stroke="#e2e8f0"/><text x="700" y="84" text-anchor="middle" font-size="12" fill="#64748b">8</text>
+<line x1="790" x2="790" y1="91" y2="603" stroke="#e2e8f0"/><text x="790" y="84" text-anchor="middle" font-size="12" fill="#64748b">10</text>
+<line x1="880" x2="880" y1="91" y2="603" stroke="#e2e8f0"/><text x="880" y="84" text-anchor="middle" font-size="12" fill="#64748b">12</text>
+<text x="30" y="121" font-size="15" font-weight="400" fill="#334155">WKNN (Euclidean, 5s)</text>
+<rect x="340" y="104" width="328.877" height="23" rx="3" fill="#94a3b8"/>
+<text x="678.877" y="121" font-size="15" font-weight="400" fill="#334155">7.308</text>
+<text x="30" y="160" font-size="15" font-weight="400" fill="#334155">WKNN + HMM (cosine, 3s)</text>
+<rect x="340" y="143" width="335.278" height="23" rx="3" fill="#94a3b8"/>
+<text x="685.278" y="160" font-size="15" font-weight="400" fill="#334155">7.451</text>
+<text x="30" y="199" font-size="15" font-weight="400" fill="#334155">Equal-weight fusion</text>
+<rect x="340" y="182" width="504.110" height="23" rx="3" fill="#94a3b8"/>
+<text x="854.110" y="199" font-size="15" font-weight="400" fill="#334155">11.202</text>
+<text x="30" y="238" font-size="15" font-weight="400" fill="#334155">Fixed-weight fusion</text>
+<rect x="340" y="221" width="392.759" height="23" rx="3" fill="#94a3b8"/>
+<text x="742.759" y="238" font-size="15" font-weight="400" fill="#334155">8.728</text>
+<text x="30" y="277" font-size="15" font-weight="400" fill="#334155">Inverse-variance fusion</text>
+<rect x="340" y="260" width="297.664" height="23" rx="3" fill="#94a3b8"/>
+<text x="647.664" y="277" font-size="15" font-weight="400" fill="#334155">6.615</text>
+<text x="30" y="316" font-size="15" font-weight="400" fill="#334155">Adaptive reliability fusion</text>
+<rect x="340" y="299" width="310.663" height="23" rx="3" fill="#94a3b8"/>
+<text x="660.663" y="316" font-size="15" font-weight="400" fill="#334155">6.904</text>
+<text x="30" y="355" font-size="15" font-weight="400" fill="#334155">Adaptive fusion + HMM</text>
+<rect x="340" y="338" width="321.492" height="23" rx="3" fill="#94a3b8"/>
+<text x="671.492" y="355" font-size="15" font-weight="400" fill="#334155">7.144</text>
+<text x="30" y="394" font-size="15" font-weight="400" fill="#334155">Adaptive KF</text>
+<rect x="340" y="377" width="474.481" height="23" rx="3" fill="#94a3b8"/>
+<text x="824.481" y="394" font-size="15" font-weight="400" fill="#334155">10.544</text>
+<text x="30" y="433" font-size="15" font-weight="400" fill="#334155">Fixed EKF (2.5s)</text>
+<rect x="340" y="416" width="506.051" height="23" rx="3" fill="#94a3b8"/>
+<text x="856.051" y="433" font-size="15" font-weight="400" fill="#334155">11.246</text>
+<text x="30" y="472" font-size="15" font-weight="400" fill="#334155">Fixed UKF (2.5s)</text>
+<rect x="340" y="455" width="491.073" height="23" rx="3" fill="#94a3b8"/>
+<text x="841.073" y="472" font-size="15" font-weight="400" fill="#334155">10.913</text>
+<text x="30" y="511" font-size="15" font-weight="400" fill="#334155">Adaptive EKF (1s)</text>
+<rect x="340" y="494" width="348.606" height="23" rx="3" fill="#94a3b8"/>
+<text x="698.606" y="511" font-size="15" font-weight="400" fill="#334155">7.747</text>
+<text x="30" y="550" font-size="15" font-weight="400" fill="#334155">Adaptive UKF (1s)</text>
+<rect x="340" y="533" width="351.677" height="23" rx="3" fill="#94a3b8"/>
+<text x="701.677" y="550" font-size="15" font-weight="400" fill="#334155">7.815</text>
+<rect x="18" y="567" width="964" height="36" rx="5" fill="#fff7ed"/>
+<text x="30" y="589" font-size="15" font-weight="700" fill="#c2410c">CoMap-Fusion v1.0</text>
+<rect x="340" y="572" width="297.037" height="23" rx="3" fill="#f97316"/>
+<text x="647.037" y="589" font-size="15" font-weight="700" fill="#15803d">6.601  • best</text>
+<rect x="30" y="630" width="12" height="12" fill="#f97316"/><text x="49" y="640" font-size="13" fill="#475569">CoMap-Fusion</text><rect x="200" y="630" width="12" height="12" fill="#94a3b8"/><text x="219" y="640" font-size="13" fill="#475569">Classical implementations</text><text x="430" y="640" font-size="13" font-weight="700" fill="#15803d">Green value: best P75</text>
+<text x="30" y="663" font-size="13" fill="#475569">Lower is better. The 0.014 m advantage over inverse-variance fusion is not statistically established.</text>
+</g></svg>

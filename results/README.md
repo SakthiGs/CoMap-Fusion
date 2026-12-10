@@ -17,6 +17,8 @@ Bold indicates best result (RMSE difference before rounding: 8.6854 vs 8.6919). 
 
 ![Development P75 benchmark](benchmark.svg)
 
+[Full 13-method benchmark CSV](classical_benchmarks.csv). Historical classical experiments are documented, not included as separately executable baseline code. The figure is regenerated using `python scripts/render_benchmark.py`. See [raw-to-output verification](../docs/reproduction.md) for the frozen CoMap-Fusion engine.
+
 ## Per-floor performance
 
 | Floor | GT waypoints | Combined P75 (m) | Floor accuracy |
