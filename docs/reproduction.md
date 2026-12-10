@@ -21,7 +21,7 @@ A clean data-cache run was performed on the original IPIN archive with the exact
 | Largest absolute numeric difference | 2.425e-8 (relative tolerance also applies) |
 | Clean-run metrics CSV SHA-256 | `5fcb6fbd49c015a448733e7ba4ce123170bae43c3c033e223c4456093e031ffe` |
 
-This verifies **raw archive to metrics**, using the existing Linux Python environment. It does not prove installation of the pinned dependencies in a newly created virtual environment, byte-identical output across operating systems/BLAS builds, or independent final-scoring accuracy. Floating-point comparisons use a tolerance; the output CSV hash records the specific run rather than a universal requirement.
+This verifies **raw archive to metrics**, using the existing Linux Python environment. The exact GitHub regression script was subsequently executed against the completed clean run and passed. The chart generator and its input CSV were also reconstructed from the archived metrics; execution regenerated the exact published SVG Git blob (`7c251d4ebc3bdb3ef1fe450b7d9d39530c841dc9`). The one-command shell wrapper passed syntax checking and started a second fresh-cache run, but the execution environment timed out during preparation; the equivalent staged commands below completed successfully. It does not prove installation of the pinned dependencies in a newly created virtual environment, byte-identical output across operating systems/BLAS builds, or independent final-scoring accuracy. Floating-point comparisons use a tolerance; the output CSV hash records the specific run rather than a universal requirement.
 
 ## Manual reproduction
 
