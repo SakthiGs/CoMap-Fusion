@@ -1,8 +1,14 @@
-# CoMap-Fusion v1.0
+# CoMap-Fusion
+
+![Version](https://img.shields.io/badge/baseline-v1.0-blue) ![License](https://img.shields.io/badge/license-MIT-brightgreen) ![Python](https://img.shields.io/badge/Python-3.13-blue)
 
 **Confidence-Aware Map-Guided Multisensor Fusion for Resilient Indoor Localization**
 
 A classical, CPU-based engineering prototype for converting noisy radio and motion measurements into indoor position and floor estimates. The system selects an absolute radio fix whenever available and falls back to step-based motion, pressure and magnetic map matching when every absolute fix disappears.
+
+**Project status:** v1.0 is a frozen, evaluated research prototype; v2.0 is a proposed research direction, not a released implementation. The goal is reliable indoor localization and transparent estimation of uncertainty under intermittent sensor availability. There is no claim of state-of-the-art or peer-reviewed publication.
+
+[Architecture](#1-system-architecture) · [Benchmark](#2-classical-algorithms-vs-comap-fusion) · [Dataset](#3-dataset-and-evaluation) · [Reproduce](#4-reproduce-from-a-clean-checkout) · [Research roadmap](docs/research_roadmap.md) · [Citation](CITATION.cff)
 
 ## Results at a glance
 
@@ -14,8 +20,9 @@ A classical, CPU-based engineering prototype for converting noisy radio and moti
 | Reference waypoints | 148 |
 | Normal replay updates | 11,455 |
 | Normal + outage replay updates | 22,910 |
-| Position output rate | 2 Hz |
-| Imposed-outage P75 | 58.702 m |
+| Replay estimate rate | 2 Hz |
+| Imposed-outage P75 (76 matched references) | 58.702 m |
+| Matched blackout P75 reduction vs. hold-last-fix | 30.06% |
 
 **Reproducibility:** fresh-cache preparation and replay verified against all 21 archived aggregate result rows (231 numeric values). See [verification record](docs/reproduction.md).
 
@@ -70,6 +77,22 @@ All methods in this chart use the **same four development recordings and 148 ref
 | **CoMap-Fusion v1.0** | 4.62 | **6.601** | 11.82 | 22.90 | **8.685** | 92.57% |
 
 The selected architecture has the lowest P75 and horizontal RMSE among these configurations, but its approximately 1.4 cm P75 advantage over inverse-variance fusion is not statistically established. The HMM and EKF configurations win other metrics. [Full machine-readable baseline table](results/classical_benchmarks.csv) · [Evaluation details](results/README.md).
+
+### Resilience during loss of absolute radio fixes
+
+| Metric | Hold last accepted fix | CoMap-Fusion fallback |
+|---|---:|---:|
+| Combined P50 | 49.45 m | 41.39 m |
+| Combined P75 | 83.93 m | 58.70 m |
+| Combined P90 | 115.93 m | 78.54 m |
+| Combined P95 | 119.53 m | 85.54 m |
+| Horizontal RMSE | 61.16 m | 49.33 m |
+| Floor accuracy | 64.47% | 100.00% |
+| Horizontal within 5 m | 1.32% | 5.26% |
+
+At 76 distinct matched reference observations within imposed outages, the integrated fallback reduced combined P75 error by **30.06%** relative to retaining the same last fix. Despite this improvement, absolute horizontal errors remain large. The 100% floor result describes only these 76 observations and is not a general floor-accuracy guarantee. This is an archived matched-control experiment; the current replay reproduces the CoMap-Fusion side, not the separate hold-last-fix control.
+
+[Matched-outage aggregate CSV](results/matched_fallback_metrics.csv).
 
 ### Published IPIN competition reference (different split)
 
@@ -127,3 +150,36 @@ For manual commands, exact source and dataset hashes, expected output files and 
 Research replay, not live hardware inference. Four development recordings cover two repeated routes; the architecture was selected on these data and final scoring is held out. The combined metric is WGS84 local tangent horizontal distance plus 15 m per floor difference, with Hazen quantiles. The artificial blackout masks processed observations; fallback requires a prior fix and long radio-free horizontal errors remain large. The learned map is not an architectural floor plan. No calibrated coverage guarantee or end-to-end live latency claim is made. Established methods are used; novelty of their integration is not claimed. A clean dependency installation has not been separately tested; the raw-to-output regression was run in the stated existing environment.
 
 Separate E012/E013 uncertainty and clustering experiments, dashboard and baseline implementations are not part of this source-only release.
+
+## 6. Repository guide
+
+| Path | Purpose |
+|---|---|
+| `src/comap_fusion.py` | Frozen v1.0 estimator, training-map preparation and sensor replay |
+| `scripts/reproduce.sh` | Fresh-cache raw-archive-to-metrics workflow |
+| `tests/regression.py` | Numerical regression against the 21 archived aggregate rows |
+| `scripts/render_benchmark.py` | Regenerate the classical benchmark SVG from the archived CSV |
+| [`results/`](results/) | Aggregate metrics, comparison chart and matched blackout control |
+| [`docs/`](docs/) | Architecture, dataset inventory, provenance, reproduction and research plan |
+| [`CITATION.cff`](CITATION.cff) | Software citation metadata |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | Reproducible research and contribution guidance |
+
+## 7. Research roadmap — CoMap-Fusion 2.0 (planned)
+
+- Freeze the v1.0 baseline and establish an independent evaluation protocol before tuning.
+- Evaluate short, medium and prolonged individual-sensor and total-absolute-fix outages.
+- Investigate confidence-adaptive observation weighting, graph-constrained trajectory estimation, drift-aware motion fallback and calibrated uncertainty.
+- Compare with executable, fairly tuned baselines and report component ablations, paired route-level effects and tail errors.
+- Validate on independent trajectories and a different building/device where suitable data and reference annotations are available.
+
+See the [detailed research roadmap](docs/research_roadmap.md) for experiments, development targets and evidence requirements. No v2.0 performance results are claimed.
+
+## 8. Citation, acknowledgments and license
+
+Project: **Sakthi Prabhu Gunasekar, CoMap-Fusion v1.0 (2026), research software.** Cite the exact version or commit used and the IPIN dataset separately. See [CITATION.cff](CITATION.cff) and [dataset citation details](docs/dataset.md). The frozen v1.0 source and regression results are archived at [baseline commit `c32ca77`](https://github.com/SakthiGs/CoMap-Fusion/tree/c32ca7748aaaf657074a5f9bc48cb60713257f8d).
+
+The project uses established radio fingerprinting, inverse-variance fusion, PDR and magnetic sequence-matching methods. AI-assisted implementation, experimentation and documentation were used during development; the project owner is responsible for validation and technical claims.
+
+The repository's original software and documentation are available under the [MIT License](LICENSE). The independently obtained IPIN dataset, third-party materials and dependencies remain subject to their own terms; the MIT license does not relicense those materials. No raw sensor logs or private data are bundled.
+
+For issues or research contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).

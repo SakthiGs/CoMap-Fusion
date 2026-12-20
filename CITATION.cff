@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the version or commit used and the original IPIN dataset separately."
+type: software
+title: "CoMap-Fusion: Confidence-Aware Map-Guided Multisensor Fusion for Resilient Indoor Localization"
+authors:
+  - family-names: "Gunasekar"
+    given-names: "Sakthi Prabhu"
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/SakthiGs/CoMap-Fusion"
+url: "https://github.com/SakthiGs/CoMap-Fusion"
+keywords:
+  - indoor localization
+  - sensor fusion
+  - radio fingerprinting
+  - pedestrian dead reckoning
+  - sensor outage

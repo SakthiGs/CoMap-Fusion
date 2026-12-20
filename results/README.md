@@ -29,7 +29,7 @@ Bold indicates best result (RMSE difference before rounding: 8.6854 vs 8.6919). 
 | 5 | 24 | 7.99 | 100% |
 | 6 | 2 | 20.26 | 50% |
 
-Floor 4 is the main weakness; Floor 6 sample is too small for inference.
+Floor 4 has the largest P75 among floors with more than two references; Floor 6 has only two observations, too few for reliable inference.
 
 ## Radio failure
 
@@ -46,7 +46,23 @@ Three imposed 300-second intervals per recording, beginning at 20%, 40% and 60% 
 | Horizontal within 5 m | 52.70% | 5.26% |
 | Timing compliance | 100% | 100% |
 
-Hold-last-fix control P75 was 83.91 m on the same outage observations; the integrated fallback reduces it by about 30%. This is graceful degradation, not room-level radio-free accuracy. Blackouts mask processed observations, not raw packets.
+### Matched blackout control (76 distinct outage references)
+
+| Metric | Hold last accepted fix | CoMap-Fusion fallback |
+|---|---:|---:|
+| Combined P50 | 49.45 m | 41.39 m |
+| Combined P75 | 83.93 m | 58.70 m |
+| Combined P90 | 115.93 m | 78.54 m |
+| Combined P95 | 119.53 m | 85.54 m |
+| Horizontal RMSE | 61.16 m | 49.33 m |
+| Floor accuracy | 64.47% | 100.00% |
+| Horizontal within 5 m | 1.32% | 5.26% |
+
+At 76 distinct matched reference observations within imposed outages, the integrated fallback reduced combined P75 error by **30.06%** relative to retaining the same last fix. Despite this improvement, absolute horizontal errors remain large. The 100% floor result describes only these 76 observations and is not a general floor-accuracy guarantee. This is an archived matched-control experiment; the current replay reproduces the CoMap-Fusion side, not the separate hold-last-fix control.
+
+[Matched-outage aggregate CSV](matched_fallback_metrics.csv).
+
+This is graceful degradation, not room-level radio-free accuracy. Blackouts mask processed observations, not raw packets. The archived control P75 is 83.93261774699464 m; the exact matched table supersedes the earlier approximate 83.91 m wording.
 
 ## External published reference (different split)
 
