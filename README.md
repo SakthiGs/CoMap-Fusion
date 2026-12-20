@@ -111,7 +111,13 @@ Source: [official IPIN results](https://competition.ipin-conference.org/current-
 
 [IPIN 2026 Track 3](https://zenodo.org/records/23037701): 72 training recordings, four development recordings, two held-out scoring recordings and five floors. Training-derived maps contain 1,207 navigation nodes and 6,505 magnetic fingerprints. Accuracy is measured only at sparse ground-truth references, not all replay updates. No raw logs, cached fingerprints or coordinate-level predictions are redistributed.
 
-[Dataset analysis](docs/dataset.md) · [Sensor counts](docs/dataset_sensor_counts.csv) · [Aggregate CoMap-Fusion metrics](results/metrics.csv).
+### Dataset floor layout
+
+![Five-floor dataset overview: 1,207 training-derived nodes, candidate navigation edges, floor-transition endpoints and 148 development references](docs/floor_layout.svg)
+
+The maps use a shared local metric scale, inferred from the training trajectories across Floors 2–6. They show candidate navigation connections, not room boundaries, walls or surveyed architectural plans. Sparse development reference counts are annotated by floor; reference positions are not plotted.
+
+[Dataset analysis and floor-layout reproduction](docs/dataset.md) · [Sensor counts](docs/dataset_sensor_counts.csv) · [Aggregate CoMap-Fusion metrics](results/metrics.csv).
 
 ## 4. Reproduce from a clean checkout
 
