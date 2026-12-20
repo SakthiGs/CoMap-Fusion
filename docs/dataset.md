@@ -45,7 +45,7 @@ The standard-library-only script regenerates `docs/floor_layout.svg` from the ge
 | 5 | 24 | 314 | 1,575 |
 | 6 | 2 | 21 | 154 |
 
-See [sensor counts by recording](dataset_sensor_counts.csv). Counts refer to raw records, not positioning coverage or independent observations. GNSS is absent in Trial 01; raw GNSS is available in two development recordings.
+See [sensor counts by recording](dataset_sensor_counts.csv). Counts refer to raw records, not positioning coverage or independent observations. GNSS is absent in Trial 01; the raw GNSS record counts are nonzero in Trials 02–04. An accepted GNSS fix additionally depends on the estimator's validity and reported-accuracy gate.
 
 ## Data handling
 

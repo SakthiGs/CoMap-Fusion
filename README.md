@@ -8,7 +8,7 @@ A classical, CPU-based engineering prototype for converting noisy radio and moti
 
 **Project status:** v1.0 is a frozen, evaluated research prototype; v2.0 is a proposed research direction, not a released implementation. The goal is reliable indoor localization and transparent estimation of uncertainty under intermittent sensor availability. There is no claim of state-of-the-art or peer-reviewed publication.
 
-[Architecture](#1-system-architecture) · [Benchmark](#2-classical-algorithms-vs-comap-fusion) · [Dataset](#3-dataset-and-evaluation) · [Reproduce](#4-reproduce-from-a-clean-checkout) · [Research roadmap](docs/research_roadmap.md) · [Citation](CITATION.cff)
+[Getting started / file guide](docs/GETTING_STARTED.md) · [Visual presentation (PDF)](docs/CoMap_Fusion_Visual_Presentation.pdf) · [Architecture](#1-system-architecture) · [Benchmark](#2-classical-algorithms-vs-comap-fusion) · [Dataset](#3-dataset-and-evaluation) · [Reproduce](#4-reproduce-from-a-clean-checkout) · [Research roadmap](docs/research_roadmap.md) · [Citation](CITATION.cff)
 
 ## Results at a glance
 
@@ -158,6 +158,8 @@ Research replay, not live hardware inference. Four development recordings cover 
 Separate E012/E013 uncertainty and clustering experiments, dashboard and baseline implementations are not part of this source-only release.
 
 ## 6. Repository guide
+
+[Complete file-by-file guide and runnable commands](docs/GETTING_STARTED.md) · [Visual presentation (PDF)](docs/CoMap_Fusion_Visual_Presentation.pdf).
 
 | Path | Purpose |
 |---|---|
